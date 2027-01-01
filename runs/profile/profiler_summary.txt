@@ -1,0 +1,26 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                              aten::mul         1.47%      34.603ms         4.71%     110.765ms      26.124us     555.730ms        23.09%     556.088ms     131.153us          4240  
+                                               aten::mm         1.63%      38.346ms         2.91%      68.358ms      39.975us     516.527ms        21.46%     516.622ms     302.118us          1710  
+      autograd::engine::evaluate_function: MulBackward0         0.42%       9.763ms         2.52%      59.213ms      55.340us       0.000us         0.00%     406.109ms     379.541us          1070  
+                                           aten::linear         0.17%       3.905ms         7.54%     177.323ms     155.546us       0.000us         0.00%     396.121ms     347.474us          1140  
+       autograd::engine::evaluate_function: MmBackward0         0.20%       4.788ms         2.16%      50.756ms      89.046us       0.000us         0.00%     343.594ms     602.796us           570  
+                                            MmBackward0         0.18%       4.348ms         1.95%      45.968ms      80.646us       0.000us         0.00%     343.594ms     602.796us           570  
+_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     335.599ms        13.94%     335.599ms     136.979us          2450  
+                                            aten::copy_         0.96%      22.576ms        11.86%     278.906ms      63.677us     322.721ms        13.41%     324.132ms      74.003us          4380  
+                                           MulBackward0         0.16%       3.870ms         1.24%      29.165ms      27.257us       0.000us         0.00%     292.102ms     272.993us          1070  
+                                               aten::to         0.20%       4.808ms        11.75%     276.421ms      49.806us       0.000us         0.00%     255.493ms      46.035us          5550  
+                                         aten::_to_copy         0.68%      16.092ms        11.55%     271.613ms      75.239us       0.000us         0.00%     255.493ms      70.774us          3610  
+autograd::engine::evaluate_function: ScaledDotProduc...         0.05%       1.084ms         0.35%       8.341ms     104.258us       0.000us         0.00%     250.430ms       3.130ms            80  
+            ScaledDotProductEfficientAttentionBackward0         0.02%     414.000us         0.31%       7.257ms      90.714us       0.000us         0.00%     250.430ms       3.130ms            80  
+aten::_scaled_dot_product_efficient_attention_backwa...         0.05%       1.176ms         0.29%       6.843ms      85.539us       0.000us         0.00%     250.430ms       3.130ms            80  
+                    aten::_efficient_attention_backward         0.06%       1.394ms         0.21%       4.921ms      61.519us     242.810ms        10.09%     250.430ms       3.130ms            80  
+_Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_...         0.00%       0.000us         0.00%       0.000us       0.000us     242.810ms        10.09%     242.810ms       3.035ms            80  
+      autograd::engine::evaluate_function: PowBackward0         0.12%       2.892ms         1.08%      25.480ms      74.942us       0.000us         0.00%     206.534ms     607.454us           340  
+_ZN2at6native29vectorized_elementwise_kernelILi4ENS0...         0.00%       0.000us         0.00%       0.000us       0.000us     179.893ms         7.47%     179.893ms     211.639us           850  
+                                             aten::add_         0.21%       4.926ms         0.53%      12.557ms      13.799us     174.123ms         7.23%     174.123ms     191.344us           910  
+                                           aten::matmul         0.13%       3.038ms         1.69%      39.637ms      69.539us       0.000us         0.00%     173.028ms     303.557us           570  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.352s
+Self CUDA time total: 2.407s

@@ -1,0 +1,27 @@
+{
+  "n_stories": 21990,
+  "results": [
+    {
+      "checkpoint": "checkpoints/best.pt",
+      "context": 512,
+      "params": 14556288,
+      "tokens": 4869266,
+      "chars": 19200405,
+      "chars_per_token": 3.9431826069884046,
+      "nats_per_token": 1.410578788790419,
+      "bits_per_char": 0.5160894704101343,
+      "train_step": 14000
+    },
+    {
+      "checkpoint": "checkpoints/v1/best.pt",
+      "context": 256,
+      "params": 14556288,
+      "tokens": 4871768,
+      "chars": 19200405,
+      "chars_per_token": 3.941157501752957,
+      "nats_per_token": 1.634106675256363,
+      "bits_per_char": 0.5981789856475731,
+      "train_step": 8000
+    }
+  ]
+}

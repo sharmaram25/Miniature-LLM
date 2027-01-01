@@ -1,0 +1,8 @@
+variant,group,change,params,tokens,final_val_loss,final_val_ppl,best_val_loss,final_train_loss,tokens_per_sec,peak_vram_mb,wall_time_s,delta_val_loss_vs_baseline,throughput_vs_baseline,seed_noise_val_loss
+baseline,baseline,RMSNorm + RoPE + SwiGLU + GQA(8q/2kv),5279360,6144000,2.34371,10.4199,2.34371,2.33312,119315,300.885,61.1031,0,1,0.00260868
+layernorm,norm,RMSNorm -> LayerNorm,5282688,6144000,2.35036,10.4894,2.35036,2.33926,121783,298.833,57.2672,0.00665156,1.02068,0.00260868
+learned_pos,position,RoPE -> learned absolute PosEmb,5344896,6144000,2.54532,12.7473,2.54532,2.52992,125240,302.45,56.2134,0.201607,1.04965,0.00260868
+gelu,mlp,SwiGLU -> GELU (param-matched),5181056,6144000,2.41892,11.2337,2.41892,2.40589,132330,293.57,52.5482,0.0752084,1.10908,0.00260868
+mha,attention,GQA(2 kv heads) -> MHA(8 kv heads),5869184,6144000,2.33331,10.312,2.33331,2.31908,120626,314.417,58.007,-0.0104058,1.01099,0.00260868
+baseline_seed2,noise,"baseline, init seed 2 (same data order)",5279360,6144000,2.3467,10.4511,2.3467,2.33467,124353,299.51,54.8743,0.00299007,1.04222,0.00260868
+baseline_seed3,noise,"baseline, init seed 3 (same data order)",5279360,6144000,2.34151,10.3969,2.34118,2.32601,123998,299.51,54.9949,-0.0022077,1.03925,0.00260868

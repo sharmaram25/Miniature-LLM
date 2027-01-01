@@ -1,0 +1,29 @@
+{
+  "stories": 40,
+  "variants": {
+    "fp32": {
+      "path": "exports\\model.onnx",
+      "nats_per_token": 1.3179956367765204,
+      "tokens": 9611,
+      "cpu_ms_per_step": 7.595699997182237,
+      "size_mb": 61.83992290496826,
+      "delta_nats_vs_fp32": 0.0
+    },
+    "int8": {
+      "path": "exports\\model_int8.onnx",
+      "nats_per_token": 1.3179408809611188,
+      "tokens": 9611,
+      "cpu_ms_per_step": 26.198899999144487,
+      "size_mb": 21.95754623413086,
+      "delta_nats_vs_fp32": -5.475581540159702e-05
+    },
+    "int4": {
+      "path": "exports\\model_int4.onnx",
+      "nats_per_token": 1.3429254059661286,
+      "tokens": 9611,
+      "cpu_ms_per_step": 7.496599999285536,
+      "size_mb": 15.02004623413086,
+      "delta_nats_vs_fp32": 0.02492976918960821
+    }
+  }
+}

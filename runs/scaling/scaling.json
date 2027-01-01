@@ -1,0 +1,411 @@
+{
+  "tokens_per_model": 29999104,
+  "block_size": 512,
+  "fit": {
+    "E": 1.5084218412811994,
+    "A": 41.25998315653128,
+    "alpha": 0.31153129999508555,
+    "mse": 1.6834867780124168e-05
+  },
+  "results": [
+    {
+      "name": "xs",
+      "d_model": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "lr": 0.003,
+      "params": 1312128,
+      "params_non_embedding": 787840,
+      "tokens": 29999104,
+      "flops": 141806964572160.0,
+      "final_val_loss": 2.10885572830836,
+      "tokens_per_sec": 370994.5,
+      "peak_vram_mb": 484.93603515625,
+      "wall_time_s": 144.79194140434265,
+      "curve": [
+        {
+          "tokens": 2998272.0,
+          "val_loss": 3.1843,
+          "flops": 14172951674880.0
+        },
+        {
+          "tokens": 5996544.0,
+          "val_loss": 2.6906,
+          "flops": 28345903349760.0
+        },
+        {
+          "tokens": 8994816.0,
+          "val_loss": 2.50202,
+          "flops": 42518855024640.0
+        },
+        {
+          "tokens": 11993088.0,
+          "val_loss": 2.38515,
+          "flops": 56691806699520.0
+        },
+        {
+          "tokens": 14991360.0,
+          "val_loss": 2.30546,
+          "flops": 70864758374400.0
+        },
+        {
+          "tokens": 17989632.0,
+          "val_loss": 2.24391,
+          "flops": 85037710049280.0
+        },
+        {
+          "tokens": 20987904.0,
+          "val_loss": 2.19117,
+          "flops": 99210661724160.0
+        },
+        {
+          "tokens": 23986176.0,
+          "val_loss": 2.15205,
+          "flops": 113383613399040.0
+        },
+        {
+          "tokens": 26984448.0,
+          "val_loss": 2.12442,
+          "flops": 127556565073920.0
+        },
+        {
+          "tokens": 29982720.0,
+          "val_loss": 2.10876,
+          "flops": 141729516748800.0
+        },
+        {
+          "tokens": 29999104.0,
+          "val_loss": 2.10886,
+          "flops": 141806964572160.0
+        }
+      ],
+      "tokens_per_sec_logged_mean_buggy": 1632416.175865156,
+      "tokens_per_sec_wall": 207187.66327074234
+    },
+    {
+      "name": "s",
+      "d_model": 192,
+      "n_layer": 6,
+      "n_head": 6,
+      "n_kv_head": 3,
+      "lr": 0.0025,
+      "params": 3222336,
+      "params_non_embedding": 2435904,
+      "tokens": 29999104,
+      "flops": 438449624580096.0,
+      "final_val_loss": 1.9320465783278147,
+      "tokens_per_sec": 176612.5,
+      "peak_vram_mb": 717.31591796875,
+      "wall_time_s": 229.6897165775299,
+      "curve": [
+        {
+          "tokens": 2998272.0,
+          "val_loss": 3.04027,
+          "flops": 43821016547328.0
+        },
+        {
+          "tokens": 5996544.0,
+          "val_loss": 2.57451,
+          "flops": 87642033094656.0
+        },
+        {
+          "tokens": 8994816.0,
+          "val_loss": 2.36846,
+          "flops": 131463049641984.0
+        },
+        {
+          "tokens": 11993088.0,
+          "val_loss": 2.24444,
+          "flops": 175284066189312.0
+        },
+        {
+          "tokens": 14991360.0,
+          "val_loss": 2.15459,
+          "flops": 219105082736640.0
+        },
+        {
+          "tokens": 17989632.0,
+          "val_loss": 2.0841,
+          "flops": 262926099283968.0
+        },
+        {
+          "tokens": 20987904.0,
+          "val_loss": 2.0234,
+          "flops": 306747115831296.0
+        },
+        {
+          "tokens": 23986176.0,
+          "val_loss": 1.98023,
+          "flops": 350568132378624.0
+        },
+        {
+          "tokens": 26984448.0,
+          "val_loss": 1.94967,
+          "flops": 394389148925952.0
+        },
+        {
+          "tokens": 29982720.0,
+          "val_loss": 1.93233,
+          "flops": 438210165473280.0
+        },
+        {
+          "tokens": 29999104.0,
+          "val_loss": 1.93205,
+          "flops": 438449624580096.0
+        }
+      ],
+      "tokens_per_sec_logged_mean_buggy": 784350.7170688084,
+      "tokens_per_sec_wall": 130607.0835342515
+    },
+    {
+      "name": "m",
+      "d_model": 256,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 4,
+      "lr": 0.002,
+      "params": 6951680,
+      "params_non_embedding": 5903104,
+      "tokens": 29999104,
+      "flops": 1062526984912896.0,
+      "final_val_loss": 1.8323278427124023,
+      "tokens_per_sec": 100918.5,
+      "peak_vram_mb": 1069.77197265625,
+      "wall_time_s": 365.4467465877533,
+      "curve": [
+        {
+          "tokens": 2998272.0,
+          "val_loss": 2.96872,
+          "flops": 106194668617728.0
+        },
+        {
+          "tokens": 5996544.0,
+          "val_loss": 2.49846,
+          "flops": 212389337235456.0
+        },
+        {
+          "tokens": 8994816.0,
+          "val_loss": 2.28072,
+          "flops": 318584005853184.0
+        },
+        {
+          "tokens": 11993088.0,
+          "val_loss": 2.15388,
+          "flops": 424778674470912.0
+        },
+        {
+          "tokens": 14991360.0,
+          "val_loss": 2.06285,
+          "flops": 530973343088640.0
+        },
+        {
+          "tokens": 17989632.0,
+          "val_loss": 1.98925,
+          "flops": 637168011706368.0
+        },
+        {
+          "tokens": 20987904.0,
+          "val_loss": 1.92712,
+          "flops": 743362680324096.0
+        },
+        {
+          "tokens": 23986176.0,
+          "val_loss": 1.88254,
+          "flops": 849557348941824.0
+        },
+        {
+          "tokens": 26984448.0,
+          "val_loss": 1.85055,
+          "flops": 955752017559552.0
+        },
+        {
+          "tokens": 29982720.0,
+          "val_loss": 1.83246,
+          "flops": 1061946686177280.0
+        },
+        {
+          "tokens": 29999104.0,
+          "val_loss": 1.83233,
+          "flops": 1062526984912896.0
+        }
+      ],
+      "tokens_per_sec_logged_mean_buggy": 446426.4165786656,
+      "tokens_per_sec_wall": 82088.85228862321
+    },
+    {
+      "name": "l",
+      "d_model": 384,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 4,
+      "lr": 0.0015,
+      "params": 14556288,
+      "params_non_embedding": 12983424,
+      "tokens": 29999104,
+      "flops": 2336946521112576.0,
+      "final_val_loss": 1.7517276664574941,
+      "tokens_per_sec": 67190.70000000001,
+      "peak_vram_mb": 1525.24267578125,
+      "wall_time_s": 504.51259112358093,
+      "curve": [
+        {
+          "tokens": 2998272.0,
+          "val_loss": 2.84685,
+          "flops": 233567019859968.0
+        },
+        {
+          "tokens": 5996544.0,
+          "val_loss": 2.41279,
+          "flops": 467134039719936.0
+        },
+        {
+          "tokens": 8994816.0,
+          "val_loss": 2.21032,
+          "flops": 700701059579904.0
+        },
+        {
+          "tokens": 11993088.0,
+          "val_loss": 2.08103,
+          "flops": 934268079439872.0
+        },
+        {
+          "tokens": 14991360.0,
+          "val_loss": 1.98879,
+          "flops": 1167835099299840.0
+        },
+        {
+          "tokens": 17989632.0,
+          "val_loss": 1.90976,
+          "flops": 1401402119159808.0
+        },
+        {
+          "tokens": 20987904.0,
+          "val_loss": 1.84884,
+          "flops": 1634969139019776.0
+        },
+        {
+          "tokens": 23986176.0,
+          "val_loss": 1.80197,
+          "flops": 1868536158879744.0
+        },
+        {
+          "tokens": 26984448.0,
+          "val_loss": 1.77097,
+          "flops": 2102103178739712.0
+        },
+        {
+          "tokens": 29982720.0,
+          "val_loss": 1.75183,
+          "flops": 2335670198599680.0
+        },
+        {
+          "tokens": 29999104.0,
+          "val_loss": 1.75173,
+          "flops": 2336946521112576.0
+        }
+      ],
+      "tokens_per_sec_logged_mean_buggy": 297829.8703263398,
+      "tokens_per_sec_wall": 59461.55661485103
+    },
+    {
+      "name": "xl",
+      "d_model": 512,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 4,
+      "lr": 0.0012,
+      "params": 25699840,
+      "params_non_embedding": 23602688,
+      "tokens": 29999104,
+      "flops": 4248356951949312.0,
+      "final_val_loss": 1.7206008990605672,
+      "tokens_per_sec": 48276.3,
+      "peak_vram_mb": 2040.08837890625,
+      "wall_time_s": 689.1340670585632,
+      "curve": [
+        {
+          "tokens": 2998272.0,
+          "val_loss": 2.79418,
+          "flops": 424603671330816.0
+        },
+        {
+          "tokens": 5996544.0,
+          "val_loss": 2.37447,
+          "flops": 849207342661632.0
+        },
+        {
+          "tokens": 8994816.0,
+          "val_loss": 2.17434,
+          "flops": 1273811013992448.0
+        },
+        {
+          "tokens": 11993088.0,
+          "val_loss": 2.05382,
+          "flops": 1698414685323264.0
+        },
+        {
+          "tokens": 14991360.0,
+          "val_loss": 1.96043,
+          "flops": 2123018356654080.0
+        },
+        {
+          "tokens": 17989632.0,
+          "val_loss": 1.88301,
+          "flops": 2547622027984896.0
+        },
+        {
+          "tokens": 20987904.0,
+          "val_loss": 1.81824,
+          "flops": 2972225699315712.0
+        },
+        {
+          "tokens": 23986176.0,
+          "val_loss": 1.77118,
+          "flops": 3396829370646528.0
+        },
+        {
+          "tokens": 26984448.0,
+          "val_loss": 1.74014,
+          "flops": 3821433041977344.0
+        },
+        {
+          "tokens": 29982720.0,
+          "val_loss": 1.72073,
+          "flops": 4246036713308160.0
+        },
+        {
+          "tokens": 29999104.0,
+          "val_loss": 1.7206,
+          "flops": 4248356951949312.0
+        }
+      ],
+      "tokens_per_sec_logged_mean_buggy": 215952.82496583747,
+      "tokens_per_sec_wall": 43531.59339233573
+    }
+  ],
+  "throughput_note": "tokens_per_sec = median of logged training intervals; tokens_per_sec_wall = tokens / wall time including evaluation and compilation. The logged mean was inflated by a counter bug (fixed).",
+  "joint_fit": {
+    "E": 0.5126114443472696,
+    "A": 30.526395770456485,
+    "alpha": 0.29091035269080334,
+    "B": 205.10308624800743,
+    "beta": 0.31027500763951676,
+    "rmse": 0.01232244250754838,
+    "n_points": 45,
+    "min_tokens": 6000000.0,
+    "one_hour_predictions": {
+      "l (14.6M) @ 68.6k tok/s x 1h": {
+        "N": 12980000.0,
+        "D": 246960000.0,
+        "predicted_val_loss": 1.2832833225240279
+      },
+      "xl (25.7M) @ 46.4k tok/s x 1h": {
+        "N": 23600000.0,
+        "D": 167040000.0,
+        "predicted_val_loss": 1.3075804249077172
+      }
+    },
+    "note": "Fit on intermediate validation points of cosine-schedule runs; a rough guide, not a Chinchilla-grade fit."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "n_layer": 8,
+  "n_kv_head": 4,
+  "block_size": 512,
+  "head_dim": 48,
+  "vocab_size": 4096,
+  "eot_id": 4095,
+  "params": 14556288,
+  "train_step": 14000,
+  "best_val_loss": 1.4164596748352052,
+  "verify": {
+    "steps": 120,
+    "max_abs_logit_err": 1.71661376953125e-05,
+    "top1_agreement": 1.0,
+    "ort_cpu_ms_per_step": 8.190500000637257,
+    "size_mb": 61.83992290496826
+  }
+}

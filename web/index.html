@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miniature LLM · a from-scratch Transformer running in your browser</title>
+  <meta name="description" content="A 14.6M-parameter decoder-only Transformer built from scratch in PyTorch, exported to ONNX and running entirely in the browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3ELM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Miniature LLM</h1>
+      <p class="lede">A <strong>14.6M-parameter</strong> GPT-style language model built from scratch in PyTorch:
+        byte-level BPE tokenizer, GQA + RoPE + SwiGLU Transformer, trained on 229M tokens of TinyStories on a 4 GB laptop GPU.
+        It is running <strong>entirely in your browser</strong>: the network is an ONNX graph executed by WebAssembly, with no server involved.</p>
+      <ul class="facts" aria-label="Model facts">
+        <li><span>1.411</span> val loss (nats/token)</li>
+        <li><span>0.516</span> bits / character</li>
+        <li><span>8 × 384</span> layers × width</li>
+        <li><span>512</span> token context</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card loader" id="loader" aria-live="polite">
+      <div class="loader-row">
+        <label for="variant">Weights</label>
+        <select id="variant">
+          <option value="model_int8" selected>INT8 weight-only · 22 MB (lossless)</option>
+          <option value="model">FP32 · 62 MB (about 2× faster decoding)</option>
+        </select>
+        <span id="load-status" class="muted">Loading…</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="100"><div id="bar-fill"></div></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-write" aria-selected="true" aria-controls="panel-write">Write a story</button>
+      <button role="tab" id="tab-inspect" aria-selected="false" aria-controls="panel-inspect">Look inside the model</button>
+    </nav>
+
+    <section id="panel-write" role="tabpanel" aria-labelledby="tab-write" class="card">
+      <div class="grid">
+        <div class="col-main">
+          <label for="prompt">Story opening</label>
+          <textarea id="prompt" rows="3">Once upon a time, there was a little dragon who</textarea>
+          <div class="chips" id="examples" aria-label="Example prompts"></div>
+          <div class="actions">
+            <button id="generate" class="primary" disabled>Generate</button>
+            <button id="stop" disabled>Stop</button>
+            <span id="gen-stats" class="muted" aria-live="polite"></span>
+          </div>
+          <div id="output" class="output" aria-live="polite"></div>
+        </div>
+        <aside class="col-side" aria-label="Sampling settings">
+          <div class="ctl"><label for="max">Max new tokens <output id="max-v"></output></label>
+            <input id="max" type="range" min="16" max="400" step="8" value="224"></div>
+          <div class="ctl"><label for="temp">Temperature <output id="temp-v"></output></label>
+            <input id="temp" type="range" min="0" max="1.5" step="0.05" value="0.8"></div>
+          <div class="ctl"><label for="topk">Top-k <output id="topk-v"></output></label>
+            <input id="topk" type="range" min="0" max="200" step="1" value="50"></div>
+          <div class="ctl"><label for="topp">Top-p <output id="topp-v"></output></label>
+            <input id="topp" type="range" min="0.1" max="1" step="0.01" value="0.95"></div>
+          <div class="ctl"><label for="rep">Repetition penalty <output id="rep-v"></output></label>
+            <input id="rep" type="range" min="1" max="2" step="0.05" value="1.1"></div>
+          <div class="ctl"><label for="seed">Seed (blank = random)</label>
+            <input id="seed" type="number" min="0" step="1" placeholder="random"></div>
+          <p class="hint">Temperature 0 is greedy decoding. Each token is one forward pass over a KV cache held in JavaScript.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-inspect" role="tabpanel" aria-labelledby="tab-inspect" class="card" hidden>
+      <label for="inspect-text">Text to analyze</label>
+      <textarea id="inspect-text" rows="3">Once upon a time, there was a little girl named Lily. She loved to play with her</textarea>
+      <div class="actions">
+        <button id="analyze" class="primary" disabled>Analyze</button>
+        <span id="inspect-stats" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="grid">
+        <div class="col-main">
+          <h2>Tokens and how surprising each one was</h2>
+          <p class="hint">Each chip is one BPE token. Darker = the model found it more surprising (lower probability given
+            everything before it). Hover or focus a chip for its exact probability.</p>
+          <div id="tokens" class="tokens"></div>
+        </div>
+        <div class="col-side">
+          <h2>What comes next?</h2>
+          <p class="hint">The model's top-10 predictions for the next token.</p>
+          <ol id="next" class="next"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card how">
+      <h2>How this page works</h2>
+      <ol>
+        <li><strong>Tokenize:</strong> your text is split into byte-level BPE tokens by a JavaScript port of the Python tokenizer (verified token-for-token against it).</li>
+        <li><strong>Prefill:</strong> the prompt is fed one token at a time through an ONNX graph of a single fixed-shape decode step, filling a key/value cache for all 8 layers.</li>
+        <li><strong>Decode:</strong> each new token is sampled (temperature, top-k, top-p, repetition penalty) from the logits, then fed back in. Generation stops at the end-of-story token.</li>
+      </ol>
+      <p class="links">
+        <a href="https://github.com/sharmaram25/Miniature-LLM">Source code, training logs and experiments on GitHub</a> ·
+        <a id="model-link" href="#">Model weights on Hugging Face</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

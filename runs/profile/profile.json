@@ -1,0 +1,157 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "cpu_threads": 12,
+  "train_throughput": [
+    {
+      "compile": false,
+      "activation_checkpointing": false,
+      "micro_batch_size": 16,
+      "tokens_per_sec": 33429.45287214005,
+      "ms_per_micro_step": 245.05336749998605,
+      "first_step_s": 0.6870559999988473,
+      "peak_vram_mb": 2568.7998046875
+    },
+    {
+      "compile": true,
+      "activation_checkpointing": false,
+      "micro_batch_size": 16,
+      "tokens_per_sec": 68048.20781917745,
+      "ms_per_micro_step": 120.38524249996954,
+      "first_step_s": 3.045581399999719,
+      "peak_vram_mb": 1375.0498046875
+    },
+    {
+      "compile": false,
+      "activation_checkpointing": true,
+      "micro_batch_size": 16,
+      "tokens_per_sec": 26495.004351888343,
+      "ms_per_micro_step": 309.19036250002137,
+      "first_step_s": 0.32628830000066955,
+      "peak_vram_mb": 953.9248046875
+    },
+    {
+      "compile": true,
+      "activation_checkpointing": true,
+      "micro_batch_size": 16,
+      "tokens_per_sec": 56407.0910502614,
+      "ms_per_micro_step": 145.22996750001766,
+      "first_step_s": 20.326144699998622,
+      "peak_vram_mb": 619.25244140625
+    }
+  ],
+  "compile_speedup": 2.035576474417519,
+  "cuda_graph_capture_s": 0.1419050000004063,
+  "gpu_decode_breakdown": {
+    "wall_ms_per_token": 11.611674000014318,
+    "gpu_busy_ms_per_token": 2.3705231000000775,
+    "kernels_per_token": 460.0,
+    "overhead_fraction": 0.7958500126685304,
+    "cuda_graph_ms_per_token": 2.07499000003736,
+    "cuda_graph_speedup": 5.596014438529945
+  },
+  "generation": [
+    {
+      "use_cache": true,
+      "decode": "cuda_graph",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 11.1999000000651,
+      "decode_tokens_per_sec": 516.4606922821633,
+      "peak_vram_mb": 97.109375,
+      "device": "cuda",
+      "precision": "fp32"
+    },
+    {
+      "use_cache": true,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 10.269099999277387,
+      "decode_tokens_per_sec": 100.9633937175163,
+      "peak_vram_mb": 102.33203125,
+      "device": "cuda",
+      "precision": "fp32"
+    },
+    {
+      "use_cache": false,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 10.063900001114234,
+      "decode_tokens_per_sec": 105.00052605779251,
+      "peak_vram_mb": 103.70263671875,
+      "device": "cuda",
+      "precision": "fp32"
+    },
+    {
+      "use_cache": true,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 14.091499997448409,
+      "decode_tokens_per_sec": 122.38782709748227,
+      "device": "cpu",
+      "precision": "fp32"
+    },
+    {
+      "use_cache": false,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 13.577000001532724,
+      "decode_tokens_per_sec": 42.55585140067872,
+      "device": "cpu",
+      "precision": "fp32"
+    },
+    {
+      "use_cache": true,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 14.351300000271294,
+      "decode_tokens_per_sec": 64.87898016239417,
+      "device": "cpu",
+      "precision": "int8_dynamic"
+    },
+    {
+      "use_cache": true,
+      "decode": "eager",
+      "prompt_tokens": 38,
+      "new_tokens": 200,
+      "ttft_ms": 19.741000000067288,
+      "decode_tokens_per_sec": 80.94367800584561,
+      "device": "cpu",
+      "precision": "int8_weight_only"
+    }
+  ],
+  "quantization": {
+    "fp32": {
+      "size_mb": 55.559041023254395,
+      "forward_ms_full_context": 63.895849998516496,
+      "decode_tok_s": 122.38782709748227,
+      "val_loss": 1.4259772205352783
+    },
+    "int8_dynamic": {
+      "size_mb": 19.974156379699707,
+      "forward_ms_full_context": 53.00714999975753,
+      "decode_tok_s": 64.87898016239417,
+      "val_loss": 1.5620216035842895,
+      "size_reduction": 2.7815463125001165,
+      "forward_speedup": 1.2054194575412709,
+      "decode_speedup": 0.53010974784868,
+      "val_loss_delta": 0.13604438304901123
+    },
+    "int8_weight_only": {
+      "size_mb": 20.075644493103027,
+      "forward_ms_full_context": 69.63715000165394,
+      "decode_tok_s": 80.94367800584561,
+      "val_loss": 1.4260444402694703,
+      "size_reduction": 2.767484801912171,
+      "forward_speedup": 0.9175540641309835,
+      "decode_speedup": 0.6613703333532813,
+      "val_loss_delta": 6.721973419199223e-05
+    }
+  },
+  "checkpoint_step": 14000
+}

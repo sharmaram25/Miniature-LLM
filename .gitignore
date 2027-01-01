@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+/data/
+checkpoints/*
+!checkpoints/best.pt
+!checkpoints/tokenizer.json
+runs/*/trace*.json
+*.bin
+.env
+build/
+exports/*.onnx
+exports/tokenizer.json

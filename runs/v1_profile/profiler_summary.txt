@@ -1,0 +1,26 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               aten::mm         6.00%      34.242ms         9.50%      54.168ms      31.677us     144.200ms        23.71%     144.200ms      84.328us          1710  
+                                              aten::mul         6.03%      34.365ms        11.86%      67.641ms      15.953us     138.296ms        22.74%     138.296ms      32.617us          4240  
+                                           aten::linear         0.64%       3.623ms        14.73%      84.033ms      73.713us       0.000us         0.00%     110.184ms      96.653us          1140  
+      autograd::engine::evaluate_function: MulBackward0         1.61%       9.206ms        10.23%      58.331ms      54.515us       0.000us         0.00%     103.538ms      96.765us          1070  
+       autograd::engine::evaluate_function: MmBackward0         0.79%       4.511ms         8.83%      50.353ms      88.338us       0.000us         0.00%      97.345ms     170.780us           570  
+                                            MmBackward0         0.80%       4.571ms         8.04%      45.842ms      80.425us       0.000us         0.00%      97.345ms     170.780us           570  
+                                            aten::copy_         4.04%      23.058ms        11.07%      63.122ms      14.680us      90.226ms        14.83%      90.226ms      20.983us          4300  
+_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us      83.822ms        13.78%      83.822ms      34.213us          2450  
+                                               aten::to         0.75%       4.285ms        13.90%      79.274ms      14.708us       0.000us         0.00%      72.397ms      13.432us          5390  
+                                         aten::_to_copy         2.42%      13.786ms        13.15%      74.989ms      21.243us       0.000us         0.00%      72.397ms      20.509us          3530  
+                                           MulBackward0         0.59%       3.337ms         5.33%      30.401ms      28.412us       0.000us         0.00%      72.263ms      67.535us          1070  
+      autograd::engine::evaluate_function: PowBackward0         0.61%       3.459ms         5.25%      29.944ms      88.070us       0.000us         0.00%      52.012ms     152.976us           340  
+autograd::engine::evaluate_function: ToCopyBackward0...         1.29%       7.382ms         8.55%      48.765ms      29.917us       0.000us         0.00%      47.821ms      29.338us          1630  
+                                           aten::matmul         0.51%       2.915ms         4.43%      25.276ms      44.345us       0.000us         0.00%      46.855ms      82.202us           570  
+_ZN2at6native29vectorized_elementwise_kernelILi4ENS0...         0.00%       0.000us         0.00%       0.000us       0.000us      45.264ms         7.44%      45.264ms      53.251us           850  
+                                             aten::add_         0.88%       5.004ms         2.10%      12.001ms      13.188us      44.098ms         7.25%      44.098ms      48.459us           910  
+_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23...         0.00%       0.000us         0.00%       0.000us       0.000us      36.734ms         6.04%      36.734ms      22.536us          1630  
+                                           PowBackward0         0.31%       1.774ms         3.93%      22.414ms      65.923us       0.000us         0.00%      36.595ms     107.631us           340  
+_ZN2at6native29vectorized_elementwise_kernelILi4EZNS...         0.00%       0.000us         0.00%       0.000us       0.000us      35.560ms         5.85%      35.560ms      19.866us          1790  
+                                        ToCopyBackward0         0.34%       1.947ms         6.64%      37.845ms      23.218us       0.000us         0.00%      34.983ms      21.462us          1630  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 570.340ms
+Self CUDA time total: 608.266ms

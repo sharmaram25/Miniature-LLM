@@ -1,0 +1,10 @@
+{
+  "note": "Diagnosis of the first flagship run (8000 steps, identical config) before the val-sampling fix. Same checkpoint, bf16, 50-100 batches x 8 x 256 tokens.",
+  "train_first_50_batches": 1.6174,
+  "train_batches_30000_30050": 1.5713,
+  "val_first_50_sequential_batches (old eval set)": 1.4388,
+  "val_first_50_sequential_fp32": 1.4389,
+  "val_100_random_batches_across_split": 1.6126,
+  "val_first_50_without_doc_mask": 1.5865,
+  "conclusion": "Old eval set (first 400 sequential val windows) was ~0.17 nats easier than the split average; not a train/val leak or bug. Fixed by sampling val windows in a fixed random order (VAL_SEED=0)."
+}

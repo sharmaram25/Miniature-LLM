@@ -1,0 +1,57 @@
+# checkpoints/best.pt (step 14000), CPU, settings: {"temperature": 0.8, "top_k": 50, "top_p": 0.95, "repetition_penalty": 1.1, "seed": 7}, max 300 new tokens
+
+--- prompt: Once upon a time, there was a little dragon who
+Once upon a time, there was a little dragon who was always very scared of people. He would roar very loud and he would never stop. One day, a brave little girl saw the dragon in trouble. She knew she had to save him.
+
+The little girl ran to the dragon and asked, "What do you want?". The dragon replied, "I need help with that."
+
+The little girl smiled and said, "Let me help you. I know how to make you feel better. It's a very special way to save others." 
+
+The dragon thought for a moment, then he said, "Thank you. I can make it all better." The little girl was so happy. She hugged the dragon and said, "You're welcome. I will always take care of you."
+
+The dragon thanked the little girl and flew away. The little girl was so proud of herself for being brave and saveing her friends. She never forgot the lesson she learned that day.
+[193 tokens, stopped at end-of-story]
+
+--- prompt: Tom and his sister found a big box in the garden.
+Tom and his sister found a big box in the garden. They wanted to make a fort with the box. Tom's sister was very creative. She used crayons, paper, glue, and stickers to decorate the box. They had fun making their fort.
+
+But then Tom saw a shiny knife on the table. He wanted to use it for his fort. He did not ask his sister. He took the knife and ran to his sister.
+
+"Hey, what are you doing?" his sister asked. She saw Tom with the knife and laughed. She took the knife and cut the paper. She used the scissors to cut the cloth.
+
+"Stop, stop!" Tom said. He was scared and angry. He did not like his sister. He tried to take the knife from her. But his sister held it tight. She pulled it back. She was angry too.
+
+They started to fight. They pushed and pulled and yelled. They forgot about their fort. They did not see the big dog that was watching them. The dog was hungry. He saw the knife and the paper. He thought they were tasty. He ran to them and bit the knife. He bit Tom's finger.
+
+"Ow!" Tom cried. He dropped the knife. He was hurt and sad. He was hurt and sad. His sister hugged him. She said, "I'm sorry, Tom. I was silly. I should have listened to you."
+
+Tom felt sorry and ashamed. He said,
+[300 tokens, stopped at token limit]
+
+--- prompt: The little bird was sad because
+The little bird was sad because it had no home. It sat in the park all alone. All of a sudden, a kind man came and gave the little bird a cozy nest. The bird was so happy that it sang a happy song.
+
+The man was so glad that he had given the little bird a nest. He also gave it a small, lighter nest to sleep in. The little bird was so grateful.
+
+The man was happy to see the little bird again. He gave it a warm blanket to keep it warm. The bird was so happy that it sang a song for the man.
+
+The man and the little bird were the best of friends. Every day they would fly around and explore the park together. It was so much fun!
+
+The bird and the man were the best of friends. They were always together and shared everything with each other. The man and the little bird were so glad that the man had given it the nest. They were glad that they had made it together.
+[204 tokens, stopped at end-of-story]
+
+--- prompt: Lily wanted to bake a cake for her mom, but
+Lily wanted to bake a cake for her mom, but she did not know how. She asked her brother Tom, but he did not know either. She thought he was ignorant about baking. She asked her mom, but Tom did not answer. He was ignorant and only cared about baking.
+
+Lily felt sad and angry. She wanted to make a cake for her mom. She thought, maybe Mom is right. She took the bowl and poured some flour and water on the floor. She tried to make a cake, but it was too hard. She made a mess and her dog barked. She was so sad and mad.
+
+She ran to her room and slammed the door. She wished she had not used the mixer. She wished she could bake a cake for her mom. She wanted to make her mom happy and proud.
+
+But then she heard a knock on the door. It was Tom. He came in and saw Lily with the bowl and the mixer. He saw the bowl and the mess. He felt sorry for Lily. He said, "What is that? Who made this?"
+
+Lily said, "I don't know. I just wanted to bake a cake for mom. She will like it."
+
+Tom said, "I know. I was ignorant. I don't know how to bake a cake. I just have to ask mom. Maybe she can help you."
+
+He took a big spoon and scooped some flour and water. He poured them
+[300 tokens, stopped at token limit]

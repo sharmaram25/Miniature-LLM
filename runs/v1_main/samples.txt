@@ -1,0 +1,36 @@
+--- sample 1 ---
+Once upon a time, there was a little dragon who lived in a cave. Every night, the dragon would go out and look for food. He would wander through the forest and eat delicious honey. One day, he came across an old bear who was very hungry.
+
+The dragon asked the dragon, â€œWhat are you doing?â€
+
+The dragon replied, â€œI am eating some honey. Would you like some?"
+
+The dragon smiled and said, â€œYes! I will try a bit of honey. But it is very bitter.â€
+
+So the dragon spread his wings and flew away. The dragon thanked the dragon for the kindness and ran off into the cave.
+
+But when the dragon returned, the dragon was still busy eating honey. He felt something strange and bitter on his neck
+
+[160 tokens | TTFT 14.6 ms | 106.8 tok/s]
+--- sample 1 ---
+Tom and his sister found a big box in the garden. Inside the box was a new toy. Tom and his sister were very happy. They wanted to play with the toy together.
+
+Tom said, "I wish we could find a new toy." Sam said, "I don't know how to use this. We need to find a way to get it back."
+
+They looked around the garden, but they could not find the toy. They started to feel sad. Tom said, "We can't find the toy, we are sad." Sam said, "Let's ask the park ranger. Maybe he will help us."
+
+They went to the park ranger, who was a tall man with a long beard and a hat. He saw the two children playing with the toy. He asked them, "Where did
+
+[160 tokens | TTFT 8.6 ms | 113.3 tok/s]
+--- sample 1 ---
+The little bird was sad because it had lost its wing. It started to weep and felt helpless. It wanted someone to help it, so one day it saw a friendly, kind-hearted bird. 
+
+The bird flew over to the bird's cage and gave it some food. The mouse watched the bird fly away and felt safe again. The bird smiled and said, â€œDonâ€™t worry, I will be your friend.â€ 
+
+The bird was very happy to have a friend who could help it. She flew up to the tree and said, â€œIâ€™ll be your friend, no matter what.â€
+
+The bird smiled and said, â€œThank you, I'm very grateful to you.â€ 
+
+And so the bird flew away
+
+[160 tokens | TTFT 9.4 ms | 123.5 tok/s]
