@@ -1,0 +1,41 @@
+# ~1.5M params: fast smoke test (seconds on GPU, ~1-2 min on CPU).
+model:
+  vocab_size: 4096
+  block_size: 128
+  n_layer: 4
+  n_head: 4
+  n_kv_head: 2
+  d_model: 128
+  mlp_type: swiglu        # swiglu | gelu
+  norm_type: rmsnorm      # rmsnorm | layernorm
+  pos_type: rope          # rope | learned
+  qk_norm: false
+  z_loss_coef: 0.0
+  dropout: 0.0
+  tie_weights: true
+  use_sdpa: true
+  doc_mask: true
+  fused_norm: false
+
+train:
+  data_dir: data/tinystories
+  out_dir: checkpoints/smoke
+  run_name: smoke
+  seed: 1337
+  micro_batch_size: 8
+  grad_accum_steps: 1
+  max_steps: 200
+  warmup_steps: 20
+  lr: 3.0e-3
+  min_lr: 3.0e-4
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  amp_dtype: bf16         # bf16 | fp16 | fp32
+  activation_checkpointing: false
+  compile: false
+  eval_interval: 50
+  eval_iters: 10
+  log_interval: 10
+  save_interval: 100

@@ -1,0 +1,43 @@
+# Flagship: ~15M params, context 256, 4 GB VRAM-safe.
+# Effective batch = micro_batch_size * grad_accum_steps * block_size
+#                 = 8 * 4 * 256 = 8192 tokens / optimizer step.
+model:
+  vocab_size: 4096
+  block_size: 256
+  n_layer: 8
+  n_head: 8
+  n_kv_head: 4            # GQA: 2 query heads share each KV head
+  d_model: 384
+  mlp_type: swiglu
+  norm_type: rmsnorm
+  pos_type: rope
+  qk_norm: true
+  z_loss_coef: 1.0e-4
+  dropout: 0.0
+  tie_weights: true
+  use_sdpa: true
+  doc_mask: true
+  fused_norm: false
+
+train:
+  data_dir: data/tinystories
+  out_dir: checkpoints
+  run_name: main
+  seed: 1337
+  micro_batch_size: 8
+  grad_accum_steps: 4
+  max_steps: 8000        # 8000 * 8192 = 65.5M tokens (~0.94 epoch of the 69M-token subset)
+  warmup_steps: 300
+  lr: 1.5e-3
+  min_lr: 1.5e-4
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  amp_dtype: bf16         # RTX 3050 (Ampere) supports bf16
+  activation_checkpointing: false
+  compile: true           # ~2x tokens/sec vs eager on RTX 3050 (see runs/profile)
+  eval_interval: 500
+  eval_iters: 100        # 100 x 8 x 256 = 205k val tokens (~10% of val split)
+  log_interval: 50
+  save_interval: 500
